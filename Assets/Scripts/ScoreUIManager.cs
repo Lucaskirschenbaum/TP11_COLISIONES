@@ -6,6 +6,7 @@ using TMPro;
 public class ScoreUIManager : MonoBehaviour
 {
     public TextMeshProUGUI txtScore;
+
     public int score;
 
     // Start is called before the first frame update
@@ -13,10 +14,15 @@ public class ScoreUIManager : MonoBehaviour
     {
         txtScore.text = score.ToString();
     }
-
-    // Update is called once per frame
-    void Update()
+    public void AddPointAndupdateScore()
     {
-        
+        score ++;
+        txtScore.text = score.ToString();
+        if(score == 3){
+            txtScore.text = "Ganaste";
+        }
     }
+
 }
+
+   
